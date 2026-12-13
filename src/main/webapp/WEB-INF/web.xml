@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0">
+
+    <display-name>Medical</display-name>
+
+    <context-param>
+        <param-name>controllerPackage</param-name>
+        <param-value>medical.controller</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>db.url</param-name>
+        <param-value>jdbc:postgresql://localhost:5432/medical</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>db.user</param-name>
+        <param-value>postgres</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>db.password</param-name>
+        <param-value>postgres</param-value>
+    </context-param>
+
+    <listener>
+        <listener-class>framework.listener.AppListener</listener-class>
+    </listener>
+
+    <listener>
+        <listener-class>medical.config.DatabaseInitListener</listener-class>
+    </listener>
+
+    <servlet>
+        <servlet-name>frontController</servlet-name>
+        <servlet-class>framework.servlet.FrontControllerServlet</servlet-class>
+        <init-param>
+            <param-name>prefix</param-name>
+            <param-value>/WEB-INF/views/</param-value>
+        </init-param>
+        <init-param>
+            <param-name>suffix</param-name>
+            <param-value>.jsp</param-value>
+        </init-param>
+        <init-param>
+            <param-name>loginPage</param-name>
+            <param-value>/login</param-value>
+        </init-param>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>frontController</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <url-pattern>*.jspf</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+        </jsp-property-group>
+    </jsp-config>
+</web-app>
