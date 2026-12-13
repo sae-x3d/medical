@@ -1,0 +1,16 @@
+# Build Maven
+target/
+*.war
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Logs / divers
+*.log
+.DS_Store
