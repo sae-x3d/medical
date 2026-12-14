@@ -1,6 +1,5 @@
 # Build Maven
 target/
-*.war
 *.class
 
 # IDE
